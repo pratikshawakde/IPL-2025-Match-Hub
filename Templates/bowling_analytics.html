@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bowling Analytics | IPL Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .bowling-section {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .bowling-section h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .page-note {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .bowling-table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        .bowling-table th,
+        .bowling-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .bowling-table th {
+            color: #38bdf8;
+            background: #263449;
+        }
+
+        .bowling-table td:nth-child(2) {
+            text-align: left;
+        }
+
+        .bowling-table tr:hover {
+            background: #29384d;
+        }
+
+        .rank {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .no-data {
+            color: #fca5a5;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="header">
+
+            <div>
+                <h1>Bowling Analytics</h1>
+                <p>IPL 2025 - Detailed Bowling Performance Analysis</p>
+            </div>
+
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+
+        </div>
+
+        <div class="bowling-section">
+
+            <h2>Top 10 Wicket Takers</h2>
+
+            <p class="page-note">
+                Bowling statistics calculated from IPL 2025 delivery records.
+            </p>
+
+            <table class="bowling-table">
+
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Bowler Name</th>
+                        <th>Wickets</th>
+                        <th>Overs</th>
+                        <th>Runs Conceded</th>
+                        <th>Economy Rate</th>
+                        <th>Bowling Average</th>
+                        <th>Strike Rate</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for player in bowling_data %}
+
+                    <tr>
+                        <td class="rank">{{ loop.index }}</td>
+
+                        <td>{{ player.player }}</td>
+
+                        <td>{{ player.total_wickets }}</td>
+
+                        <td>{{ player.overs }}</td>
+
+                        <td>{{ player.runs_conceded }}</td>
+
+                        <td>{{ "%.2f"|format(player.economy) }}</td>
+
+                        <td>
+                            {% if player.bowling_average is not none %}
+                                {{ "%.2f"|format(player.bowling_average) }}
+                            {% else %}
+                                Not Available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if player.bowling_strike_rate is not none %}
+                                {{ "%.2f"|format(player.bowling_strike_rate) }}
+                            {% else %}
+                                Not Available
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" class="no-data">
+                            No bowling data available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

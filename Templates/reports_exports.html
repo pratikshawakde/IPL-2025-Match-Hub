@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports & Exports | IPL Match Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .reports-content {
+            padding: 25px;
+        }
+
+        .reports-content h1 {
+            color: #ffffff;
+        }
+
+        .reports-content > p {
+            color: #cbd5e1;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .report-card {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .report-card h3 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .report-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #2563eb;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .download-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main-content reports-content">
+
+        <h1>Reports & Exports</h1>
+
+        <p>Download IPL 2025 statistical reports in CSV format.</p>
+
+        <div class="reports-grid">
+
+            <div class="report-card">
+                <h3>Team Performance Report</h3>
+                <p>Team-wise matches, runs and wickets statistics.</p>
+                <a href="{{ url_for('export_team_report') }}" class="download-btn">
+                    Download CSV
+                </a>
+            </div>
+
+            <div class="report-card">
+                <h3>Player Performance Report</h3>
+                <p>Player-wise batting and bowling statistics.</p>
+                <a href="{{ url_for('export_player_report') }}" class="download-btn">
+                    Download CSV
+                </a>
+            </div>
+
+            <div class="report-card">
+                <h3>Batting Statistics</h3>
+                <p>Runs, balls, fours and sixes statistics.</p>
+                <a href="{{ url_for('export_batting_report') }}" class="download-btn">
+                    Download CSV
+                </a>
+            </div>
+
+            <div class="report-card">
+                <h3>Bowling Statistics</h3>
+                <p>Bowler-wise wicket statistics.</p>
+                <a href="{{ url_for('export_bowling_report') }}" class="download-btn">
+                    Download CSV
+                </a>
+            </div>
+
+            <div class="report-card">
+                <h3>Venue Statistics</h3>
+                <p>Venue-wise matches, runs and wickets.</p>
+                <a href="{{ url_for('export_venue_report') }}" class="download-btn">
+                    Download CSV
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

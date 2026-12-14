@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Intelligence | IPL Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .player-section {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .player-section h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .player-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        .player-table th,
+        .player-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        .player-table th {
+            color: #38bdf8;
+        }
+
+        .rank {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Player Intelligence</h1>
+                <p>IPL 2025 - Player Performance Analysis</p>
+            </div>
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+        </div>
+
+        <div class="player-section">
+            <h2>Top 10 Run Scorers</h2>
+
+            <table class="player-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player Name</th>
+                        <th>Total Runs</th>
+                        <th>Balls Faced</th>
+                        <th>Strike Rate</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for player in top_run_scorers %}
+                    <tr>
+                        <td class="rank">{{ loop.index }}</td>
+                        <td>{{ player.player }}</td>
+                        <td>{{ player.runs }}</td>
+                        <td>{{ player.balls }}</td>
+                        <td>
+                            {% if player.balls > 0 %}
+                                {{ "%.2f"|format(player.runs * 100 / player.balls) }}
+                            {% else %}
+                                0.00
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No batting data available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="player-section">
+            <h2>Top 10 Wicket Takers</h2>
+
+            <table class="player-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player Name</th>
+                        <th>Total Wickets</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for player in top_wicket_takers %}
+                    <tr>
+                        <td class="rank">{{ loop.index }}</td>
+                        <td>{{ player.player }}</td>
+                        <td>{{ player.wickets }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No bowling data available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

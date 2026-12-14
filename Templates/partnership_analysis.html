@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partnership Analysis | IPL 2025 Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .partnership-section {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .partnership-section h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .partnership-section p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Partnership Analysis</h1>
+                <p>IPL 2025 - Batting Partnership Analysis</p>
+            </div>
+
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+        </div>
+
+        <div class="partnership-section">
+
+            {% if has_non_striker %}
+
+                <h2>Partnership Data Available</h2>
+
+                <p>
+                    Your database contains a non_striker column.
+                    Partnership calculations can be developed using this field.
+                </p>
+
+            {% else %}
+
+                <h2>Partnership Analysis - Data Limitation</h2>
+
+                <p>
+                    The current deliveries table does not contain a
+                    non_striker column.
+                </p>
+
+                <p>
+                    Exact batter-pair partnerships cannot be calculated
+                    reliably without knowing the non-striker on each delivery.
+                </p>
+
+                <p>
+                    No partnership values have been invented.
+                    A reliable non_striker field is needed to calculate
+                    accurate partnership statistics.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

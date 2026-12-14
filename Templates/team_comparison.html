@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Comparison | IPL Match Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .comparison-content {
+            padding: 25px;
+            color: #1e293b;
+        }
+
+        .comparison-content h1 {
+            color: #ffffff !important;
+        }
+
+        .comparison-content > p {
+            color: #cbd5e1 !important;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        .comparison-table th {
+            padding: 15px;
+            text-align: center;
+            background: #172554 !important;
+            color: #ffffff !important;
+            border: 1px solid #334155;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            text-align: center;
+            color: #1e293b !important;
+            background: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 500;
+        }
+
+        .comparison-table tbody tr:nth-child(even) td {
+            background: #f1f5f9 !important;
+        }
+
+        .comparison-table tbody tr:hover td {
+            background: #dbeafe !important;
+        }
+
+        .comparison-table td strong {
+            color: #1d4ed8 !important;
+        }
+
+        .missing-data {
+            color: #dc2626 !important;
+            font-weight: bold;
+        }
+
+        .available-data {
+            color: #15803d !important;
+            font-weight: bold;
+        }
+
+        .comparison-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #172554;
+            border-radius: 8px;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main-content comparison-content">
+
+        <h1>Team Comparison</h1>
+
+        <p>Compare performance statistics of all 10 IPL teams.</p>
+
+        <div class="table-wrapper">
+            <table class="comparison-table">
+
+                <thead>
+                    <tr>
+                        <th>Team</th>
+                        <th>Matches Played</th>
+                        <th>Total Runs</th>
+                        <th>Wickets Taken</th>
+                        <th>Wickets Lost</th>
+                        <th>Average Runs / Match</th>
+                        <th>Data Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for team in teams %}
+                    <tr>
+                        <td><strong>{{ team.name }}</strong></td>
+                        <td>{{ team.matches }}</td>
+                        <td>{{ team.runs }}</td>
+                        <td>{{ team.wickets_taken }}</td>
+                        <td>{{ team.wickets_lost }}</td>
+                        <td>{{ team.average_runs }}</td>
+                        <td>
+                            {% if team.missing %}
+                                <span class="missing-data">No Data Available</span>
+                            {% else %}
+                                <span class="available-data">Available</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="comparison-note">
+            Average Runs / Match = Total Runs divided by Matches Played.
+            Teams without data are displayed with zero values and clearly
+            marked as No Data Available.
+        </div>
+
+    </div>
+
+</body>
+</html>
+

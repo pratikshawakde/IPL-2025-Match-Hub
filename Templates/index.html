@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IPL 2025 Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- COMMON SIDEBAR -->
+    {% include 'sidebar.html' %}
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main-content">
+
+        <div class="header">
+
+            <div>
+                <h1>Executive Overview</h1>
+                <p>IPL 2025 Cricket Intelligence & Analytics Software</p>
+            </div>
+
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+
+        </div>
+
+
+        <!-- KPI CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Matches</h3>
+                <h2>{{ total_matches }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Teams</h3>
+                <h2>{{ total_teams }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Players</h3>
+                <h2>{{ total_players }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Deliveries</h3>
+                <h2>{{ total_deliveries }}</h2>
+            </div>
+
+        </div>
+
+
+        <!-- CHARTS SECTION -->
+        <div class="charts">
+
+            <div class="chart-card">
+                <h3>Total Runs by Teams - Top 10</h3>
+                <canvas id="teamChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Top 10 Run Scorers</h3>
+                <canvas id="runsChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Top 10 Wicket Takers</h3>
+                <canvas id="wicketChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Team Performance - All 10 Teams</h3>
+                <canvas id="performanceChart"></canvas>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT CHARTS -->
+<script>
+
+// Data coming from Flask database
+const teamLabels = {{ team_labels | tojson }};
+const teamValues = {{ team_values | tojson }};
+
+const runLabels = {{ run_labels | tojson }};
+const runValues = {{ run_values | tojson }};
+
+const wicketLabels = {{ wicket_labels | tojson }};
+const wicketValues = {{ wicket_values | tojson }};
+
+
+// Common chart settings
+const chartOptions = {
+
+    responsive: true,
+
+    maintainAspectRatio: true,
+
+    plugins: {
+
+        legend: {
+            labels: {
+                color: '#ffffff'
+            }
+        }
+
+    },
+
+    scales: {
+
+        x: {
+            ticks: {
+                color: '#ffffff'
+            },
+            grid: {
+                color: '#293750'
+            }
+        },
+
+        y: {
+            beginAtZero: true,
+            ticks: {
+                color: '#ffffff'
+            },
+            grid: {
+                color: '#293750'
+            }
+        }
+
+    }
+
+};
+
+
+// 1. TEAM-WISE TOTAL RUNS
+new Chart(document.getElementById('teamChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: teamLabels,
+
+        datasets: [{
+
+            label: 'Total Runs',
+
+            data: teamValues,
+
+            backgroundColor: '#f5a623',
+
+            borderRadius: 6
+
+        }]
+
+    },
+
+    options: {
+
+        ...chartOptions,
+
+        indexAxis: 'y'
+
+    }
+
+});
+
+
+// 2. TOP 10 RUN SCORERS
+new Chart(document.getElementById('runsChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: runLabels,
+
+        datasets: [{
+
+            label: 'Total Runs',
+
+            data: runValues,
+
+            backgroundColor: '#38bdf8',
+
+            borderRadius: 6
+
+        }]
+
+    },
+
+    options: chartOptions
+
+});
+
+
+// 3. TOP 10 WICKET TAKERS
+new Chart(document.getElementById('wicketChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: wicketLabels,
+
+        datasets: [{
+
+            label: 'Wickets',
+
+            data: wicketValues,
+
+            backgroundColor: '#a78bfa',
+
+            borderRadius: 6
+
+        }]
+
+    },
+
+    options: chartOptions
+
+});
+
+
+// 4. TEAM PERFORMANCE - ALL 10 TEAMS
+new Chart(document.getElementById('performanceChart'), {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: teamLabels,
+
+        datasets: [{
+
+            label: 'Team Runs',
+
+            data: teamValues,
+
+            backgroundColor: [
+                '#f5a623',
+                '#38bdf8',
+                '#a78bfa',
+                '#34d399',
+                '#fb7185',
+                '#facc15',
+                '#818cf8',
+                '#2dd4bf',
+                '#f97316',
+                '#e879f9'
+            ],
+
+            borderWidth: 2,
+
+            borderColor: '#18243b'
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: 'bottom',
+
+                labels: {
+                    color: '#ffffff',
+                    padding: 12
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
+

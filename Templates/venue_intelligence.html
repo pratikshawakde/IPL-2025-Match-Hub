@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Venue Intelligence | IPL 2025 Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .venue-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .venue-card {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 4px solid #38bdf8;
+        }
+
+        .venue-card h3 {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .venue-card h2 {
+            color: #38bdf8;
+            font-size: 28px;
+            margin-top: 12px;
+        }
+
+        .venue-table-section {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+
+        .venue-table-section h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .venue-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #e2e8f0;
+        }
+
+        .venue-table th,
+        .venue-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        .venue-table th {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Venue Intelligence</h1>
+                <p>IPL 2025 - Stadium & Venue Performance Analysis</p>
+            </div>
+
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+        </div>
+
+        <div class="venue-cards">
+
+            <div class="venue-card">
+                <h3>Total Venues</h3>
+                <h2>{{ total_venues }}</h2>
+            </div>
+
+            <div class="venue-card">
+                <h3>Total Matches</h3>
+                <h2>{{ total_matches }}</h2>
+            </div>
+
+            <div class="venue-card">
+                <h3>Total Runs</h3>
+                <h2>{{ total_runs }}</h2>
+            </div>
+
+            <div class="venue-card">
+                <h3>Total Wickets</h3>
+                <h2>{{ total_wickets }}</h2>
+            </div>
+
+        </div>
+
+        <div class="venue-table-section">
+
+            <h2>Venue-wise Performance</h2>
+
+            <table class="venue-table">
+
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Venue</th>
+                        <th>Matches</th>
+                        <th>Total Runs</th>
+                        <th>Total Wickets</th>
+                        <th>Average Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for venue in venues %}
+
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ venue.venue }}</td>
+                        <td>{{ venue.matches }}</td>
+                        <td>{{ venue.total_runs }}</td>
+                        <td>{{ venue.total_wickets }}</td>
+                        <td>{{ venue.average_score }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6">No venue data available.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

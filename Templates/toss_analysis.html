@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Toss Analysis | IPL 2025 Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .toss-section {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .toss-section h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .toss-section p {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Toss Analysis</h1>
+                <p>IPL 2025 - Toss Decision & Match Performance</p>
+            </div>
+
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+        </div>
+
+        <div class="toss-section">
+
+            <h2>Toss Analysis - Data Limitation</h2>
+
+            <p>
+                The current deliveries dataset does not contain
+                toss_winner and toss_decision columns.
+            </p>
+
+            <p>
+                Therefore, toss winner statistics and batting
+                versus bowling decision analysis cannot be
+                calculated reliably from the current dataset.
+            </p>
+
+            <p>
+                No toss statistics have been invented.
+                A reliable match-level toss dataset is required
+                to perform accurate Toss Analysis.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

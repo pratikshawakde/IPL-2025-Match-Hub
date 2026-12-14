@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Match Centre | IPL 2025 Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .match-table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        .scorecard-btn {
+            display: inline-block;
+            padding: 9px 14px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            white-space: nowrap;
+        }
+
+        .scorecard-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- COMMON SIDEBAR -->
+    {% include 'sidebar.html' %}
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div>
+                <h1>Match Centre</h1>
+                <p>IPL 2025 Match Information & Analysis</p>
+            </div>
+
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Matches</h3>
+                <h2>{{ matches|length }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>IPL Season</h3>
+                <h2>2025</h2>
+            </div>
+
+            <div class="card">
+                <h3>IPL Teams</h3>
+                <h2>10</h2>
+            </div>
+
+            <div class="card">
+                <h3>Match Records</h3>
+                <h2>{{ matches|length }}</h2>
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH MATCHES -->
+        <div class="chart-card" style="margin-top:25px;">
+
+            <h3>Search Matches</h3>
+
+            <input
+                type="text"
+                id="matchSearch"
+                placeholder="Search match, team, venue or date..."
+                style="
+                    width:100%;
+                    padding:14px;
+                    margin-top:15px;
+                    border-radius:8px;
+                    border:1px solid #293750;
+                    background:#101b30;
+                    color:white;
+                    font-size:15px;
+                    box-sizing:border-box;
+                "
+            >
+
+        </div>
+
+
+        <!-- MATCH TABLE -->
+        <div class="chart-card" style="margin-top:25px;">
+
+            <h3>IPL 2025 Match List</h3>
+
+            <div style="overflow-x:auto; margin-top:20px;">
+
+                <table id="matchTable" class="match-table">
+
+                    <thead>
+
+                        <tr style="text-align:left; color:#38bdf8;">
+
+                            <th style="padding:14px;">Match No.</th>
+                            <th style="padding:14px;">Date</th>
+                            <th style="padding:14px;">Teams</th>
+                            <th style="padding:14px;">Venue</th>
+                            <th style="padding:14px;">Stage</th>
+                            <th style="padding:14px;">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for match in matches %}
+
+                        <tr style="border-top:1px solid #293750;">
+
+                            <td style="padding:14px;">
+                                {{ match.match_no }}
+                            </td>
+
+                            <td style="padding:14px;">
+                                {{ match.match_date }}
+                            </td>
+
+                            <td style="padding:14px;">
+
+                                {% for team in match.teams %}
+
+                                <span style="
+                                    display:inline-block;
+                                    padding:6px 10px;
+                                    margin:3px;
+                                    background:#263752;
+                                    border-radius:6px;
+                                ">
+                                    {{ team }}
+                                </span>
+
+                                {% endfor %}
+
+                            </td>
+
+                            <td style="padding:14px;">
+                                {{ match.venue }}
+                            </td>
+
+                            <td style="padding:14px;">
+                                {{ match.stage }}
+                            </td>
+
+                            <!-- VIEW SCORECARD BUTTON -->
+                            <td style="padding:14px;">
+
+                                <a
+                                    class="scorecard-btn"
+                                    href="{{ url_for('match_details', match_no=match.match_no) }}"
+                                >
+                                    View Scorecard
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6"
+                                style="padding:20px; text-align:center;">
+                                No match data available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- SEARCH FUNCTION -->
+<script>
+
+document.getElementById("matchSearch").addEventListener("input", function() {
+
+    const searchValue = this.value.toLowerCase();
+
+    const rows = document.querySelectorAll("#matchTable tbody tr");
+
+    rows.forEach(function(row) {
+
+        const rowText = row.innerText.toLowerCase();
+
+        row.style.display =
+            rowText.includes(searchValue) ? "" : "none";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+
+

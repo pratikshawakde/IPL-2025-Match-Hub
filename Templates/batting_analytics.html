@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Batting Analytics | IPL Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .batting-section {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .batting-section h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .page-note {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .batting-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .batting-table th,
+        .batting-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .batting-table th {
+            color: #38bdf8;
+            background: #263449;
+        }
+
+        .batting-table td:nth-child(2) {
+            text-align: left;
+        }
+
+        .batting-table tr:hover {
+            background: #29384d;
+        }
+
+        .rank {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .no-data {
+            color: #fca5a5;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Batting Analytics</h1>
+                <p>IPL 2025 - Detailed Batting Performance Analysis</p>
+            </div>
+
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+        </div>
+
+        <div class="batting-section">
+
+            <h2>Top 10 Batsmen Performance</h2>
+
+            <p class="page-note">
+                Complete batting statistics based on available IPL 2025 delivery records.
+            </p>
+
+            <table class="batting-table">
+
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player Name</th>
+                        <th>Total Runs</th>
+                        <th>Balls Faced</th>
+                        <th>Fours</th>
+                        <th>Sixes</th>
+                        <th>Batting Average</th>
+                        <th>Strike Rate</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for player in batting_data %}
+
+                    <tr>
+                        <td class="rank">{{ loop.index }}</td>
+
+                        <td>{{ player.player }}</td>
+
+                        <td>{{ player.total_runs }}</td>
+
+                        <td>{{ player.balls_faced }}</td>
+
+                        <td>{{ player.fours }}</td>
+
+                        <td>{{ player.sixes }}</td>
+
+                        <td>
+                            {% if player.batting_average is not none %}
+                                {{ "%.2f"|format(player.batting_average) }}
+                            {% else %}
+                                Not Available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(player.strike_rate) }}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" class="no-data">
+                            No batting data available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

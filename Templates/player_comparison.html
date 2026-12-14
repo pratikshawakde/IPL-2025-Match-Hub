@@ -1,0 +1,250 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Player Comparison | IPL 2025 Match Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .comparison-section {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .comparison-section h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .comparison-selectors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .comparison-selectors label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .comparison-selectors select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            background: #334155;
+            color: white;
+            border: 1px solid #475569;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #e2e8f0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .comparison-table th {
+            color: #38bdf8;
+        }
+
+        .compare-button {
+            padding: 12px 25px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .compare-button:hover {
+            background: #0369a1;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Player Comparison</h1>
+                <p>IPL 2025 - Compare Player Performance</p>
+            </div>
+
+            <div>
+                <p>Season: IPL 2025</p>
+            </div>
+        </div>
+
+        <div class="comparison-section">
+
+            <h2>Select Players</h2>
+
+            <form method="GET" action="{{ url_for('player_comparison') }}">
+
+                <div class="comparison-selectors">
+
+                    <div>
+                        <label>Player 1</label>
+
+                        <select name="player1" required>
+                            <option value="">Select Player</option>
+
+                            {% for player in players %}
+                            <option value="{{ player }}"
+                                {% if player == selected_player1 %}selected{% endif %}>
+                                {{ player }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Player 2</label>
+
+                        <select name="player2" required>
+                            <option value="">Select Player</option>
+
+                            {% for player in players %}
+                            <option value="{{ player }}"
+                                {% if player == selected_player2 %}selected{% endif %}>
+                                {{ player }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="compare-button">
+                    Compare Players
+                </button>
+
+            </form>
+
+        </div>
+
+        {% if comparison %}
+
+        <div class="comparison-section">
+
+            <h2>Batting Performance Comparison</h2>
+
+            <div style="overflow-x:auto;">
+
+                <table class="comparison-table">
+
+                    <thead>
+                        <tr>
+                            <th>Statistics</th>
+                            <th>{{ comparison[0].player }}</th>
+                            <th>{{ comparison[1].player }}</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Total Runs</td>
+                            <td>{{ comparison[0].runs }}</td>
+                            <td>{{ comparison[1].runs }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Balls Faced</td>
+                            <td>{{ comparison[0].balls }}</td>
+                            <td>{{ comparison[1].balls }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Batting Average</td>
+                            <td>{{ comparison[0].average }}</td>
+                            <td>{{ comparison[1].average }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Strike Rate</td>
+                            <td>{{ comparison[0].strike_rate }}</td>
+                            <td>{{ comparison[1].strike_rate }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Fours</td>
+                            <td>{{ comparison[0].fours }}</td>
+                            <td>{{ comparison[1].fours }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>Sixes</td>
+                            <td>{{ comparison[0].sixes }}</td>
+                            <td>{{ comparison[1].sixes }}</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h2 style="margin-top:30px;">Bowling Performance Comparison</h2>
+
+            <div style="overflow-x:auto;">
+
+                <table class="comparison-table">
+
+                    <thead>
+                        <tr>
+                            <th>Statistics</th>
+                            <th>{{ comparison[0].player }}</th>
+                            <th>{{ comparison[1].player }}</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Total Wickets</td>
+                            <td>{{ comparison[0].wickets }}</td>
+                            <td>{{ comparison[1].wickets }}</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>
+s

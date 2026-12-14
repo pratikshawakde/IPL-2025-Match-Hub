@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Insights | IPL Match Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .insights-content {
+            padding: 25px;
+        }
+
+        .insights-content h1 {
+            color: #ffffff;
+        }
+
+        .insights-content > p {
+            color: #cbd5e1;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .insight-card {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .insight-card h3 {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .insight-card h2 {
+            color: #1d4ed8;
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .insight-card p {
+            color: #475569;
+            margin-top: 8px;
+        }
+
+        .insight-note {
+            margin-top: 25px;
+            padding: 18px;
+            background: #172554;
+            color: #ffffff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main-content insights-content">
+
+        <h1>Performance Insights</h1>
+        <p>Key statistical insights from IPL 2025.</p>
+
+        <div class="insights-grid">
+
+            <div class="insight-card">
+                <h3>Highest Run Scorer</h3>
+                <h2>{{ top_scorer }}</h2>
+                <p>{{ top_scorer_runs }} Runs</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Highest Wicket Taker</h3>
+                <h2>{{ top_wicket_taker }}</h2>
+                <p>{{ top_wickets }} Wickets</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Highest Scoring Team</h3>
+                <h2>{{ top_team }}</h2>
+                <p>{{ top_team_runs }} Runs</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Most Successful Bowling Team</h3>
+                <h2>{{ top_bowling_team }}</h2>
+                <p>{{ top_team_wickets }} Wickets</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Highest Scoring Venue</h3>
+                <h2>{{ top_venue }}</h2>
+                <p>{{ top_venue_runs }} Runs</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Total Tournament Runs</h3>
+                <h2>{{ total_runs }}</h2>
+                <p>Runs scored in available delivery data</p>
+            </div>
+
+        </div>
+
+        <div class="insight-note">
+            <strong>Data Note:</strong>
+            These insights are calculated from the available IPL 2025
+            deliveries dataset. They represent the records in this dataset.
+        </div>
+
+    </div>
+
+</body>
+</html>
